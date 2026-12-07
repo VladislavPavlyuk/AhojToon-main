@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tile_card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="230dp"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <FrameLayout
+        android:id="@+id/tile_art"
+        android:layout_width="match_parent"
+        android:layout_height="140dp"
+        android:background="#66FFFFFF">
+
+        <ImageView
+            android:id="@+id/tile_thumb"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tile_glyph"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="▶"
+            android:textColor="#2B1B0E"
+            android:textSize="42sp" />
+
+        <TextView
+            android:id="@+id/tile_badge"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="bottom|right"
+            android:layout_margin="8dp"
+            android:background="@drawable/btn_round_dark"
+            android:gravity="center"
+            android:text="▶"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tile_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="12dp"
+        android:text="Название"
+        android:textColor="#2B1B0E"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tile_kind"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="4dp"
+        android:text="@string/cartoon"
+        android:textColor="#B22B1B0E"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+</LinearLayout>

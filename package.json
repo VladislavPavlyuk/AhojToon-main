@@ -1,0 +1,15 @@
+{
+  "name": "AhojToon",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "NODE_OPTIONS=--openssl-legacy-provider node node_modules/react-native/local-cli/cli.js start --host 0.0.0.0",
+    "bundle:android": "NODE_OPTIONS=--openssl-legacy-provider ./node_modules/.bin/react-native bundle --platform android --dev false --entry-file index.js --bundle-output android/app/src/main/assets/index.android.bundle --assets-dest android/app/src/main/res/",
+    "build:apk": "JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64 ./android/gradlew -p android assembleDebug",
+    "install:apk": "JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64 ./android/gradlew -p android installDebug"
+  },
+  "dependencies": {
+    "react": "16.3.1",
+    "react-native": "0.55.4"
+  }
+}

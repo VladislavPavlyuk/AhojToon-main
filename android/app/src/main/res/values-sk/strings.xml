@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AhojToon</string>
+    <string name="cartoons">Rozprávky</string>
+    <string name="recents">Nedávno pozerané</string>
+    <string name="empty_title">Zatiaľ prázdne</string>
+    <string name="empty_text">V tomto priečinku nie sú rozprávky. Stlačte šípku a vráťte sa.</string>
+    <string name="error_oops">Oj</string>
+    <string name="error_login">K rozprávkam sa nedá dostať.\nZavolajte dospelého, nech skontroluje krabičku.</string>
+    <string name="error_2fa">Krabička chce extra kód.\nTreba dospelého.</string>
+    <string name="error_network">Krabička s rozprávkami neodpovedá.\nSkontrolujte, či je tablet v domácej sieti.</string>
+    <string name="retry">Ešte raz</string>
+    <string name="folder">PRIEČINOK</string>
+    <string name="cartoon">ROZPRÁVKA</string>
+    <string name="play_failed">Rozprávku sa nepodarilo spustiť</string>
+    <string name="nothing_to_show">Nie je čo prehrať</string>
+    <string name="cartoon_default">Rozprávka</string>
+    <string name="tablet_cant_play">Tento súbor tablet nevie prehrať. Treba MP4.</string>
+    <string name="lang_ru">RU</string>
+    <string name="lang_uk">УК</string>
+    <string name="lang_sk">SK</string>
+    <string name="lang_de">DE</string>
+    <string name="lang_en">EN</string>
+</resources>

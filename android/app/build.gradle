@@ -1,0 +1,39 @@
+apply plugin: "com.android.application"
+
+def nasProps = new Properties()
+def nasFile = rootProject.file("../nas.properties")
+if (nasFile.exists()) {
+    nasFile.withInputStream { nasProps.load(it) }
+}
+def nasUser = (nasProps.getProperty("user", "")).replace("\\", "\\\\").replace("\"", "\\\"")
+def nasPassword = (nasProps.getProperty("password", "")).replace("\\", "\\\\").replace("\"", "\\\"")
+
+android {
+    compileSdkVersion 27
+    buildToolsVersion "27.0.3"
+
+    defaultConfig {
+        applicationId "com.ahojtoon"
+        minSdkVersion 15
+        targetSdkVersion 15
+        versionCode 1
+        versionName "1.0"
+        buildConfigField "String", "NAS_USER", "\"${nasUser}\""
+        buildConfigField "String", "NAS_PASSWORD", "\"${nasPassword}\""
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_7
+        targetCompatibility JavaVersion.VERSION_1_7
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: "libs", include: ["*.jar"])
+}

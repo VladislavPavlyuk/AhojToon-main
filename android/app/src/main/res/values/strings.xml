@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AhojToon</string>
+    <string name="cartoons">Cartoons</string>
+    <string name="recents">Watched recently</string>
+    <string name="empty_title">Nothing here yet</string>
+    <string name="empty_text">No cartoons in this folder. Tap the arrow to go back.</string>
+    <string name="error_oops">Oops</string>
+    <string name="error_login">Can\'t open the cartoons.\nAsk a grown-up to check the box.</string>
+    <string name="error_2fa">The box wants an extra code.\nAsk a grown-up.</string>
+    <string name="error_network">The cartoon box is not answering.\nCheck that the tablet is on the home network.</string>
+    <string name="retry">Try again</string>
+    <string name="folder">FOLDER</string>
+    <string name="cartoon">CARTOON</string>
+    <string name="play_failed">Could not start the cartoon</string>
+    <string name="nothing_to_show">Nothing to play</string>
+    <string name="cartoon_default">Cartoon</string>
+    <string name="tablet_cant_play">This tablet can\'t play that file. Need MP4.</string>
+    <string name="lang_ru">RU</string>
+    <string name="lang_uk">УК</string>
+    <string name="lang_sk">SK</string>
+    <string name="lang_de">DE</string>
+    <string name="lang_en">EN</string>
+</resources>

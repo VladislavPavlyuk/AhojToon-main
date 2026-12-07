@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AhojToon</string>
+    <string name="cartoons">Мультики</string>
+    <string name="recents">Дивилися нещодавно</string>
+    <string name="empty_title">Тут поки порожньо</string>
+    <string name="empty_text">У цій теці немає мультиків. Натисніть стрілку, щоб повернутися.</string>
+    <string name="error_oops">Ой</string>
+    <string name="error_login">Не пускає до мультиків.\nПокличте дорослого перевірити коробочку.</string>
+    <string name="error_2fa">Коробочка просить додатковий код.\nПотрібен дорослий.</string>
+    <string name="error_network">Коробочка з мультиками не відповідає.\nПеревірте, що планшет у домашній мережі.</string>
+    <string name="retry">Ще раз</string>
+    <string name="folder">ТЕКА</string>
+    <string name="cartoon">МУЛЬТИК</string>
+    <string name="play_failed">Не вдалося увімкнути мультик</string>
+    <string name="nothing_to_show">Немає що показувати</string>
+    <string name="cartoon_default">Мультик</string>
+    <string name="tablet_cant_play">Цей мультик планшет не вміє. Потрібен MP4.</string>
+    <string name="lang_ru">RU</string>
+    <string name="lang_uk">УК</string>
+    <string name="lang_sk">SK</string>
+    <string name="lang_de">DE</string>
+    <string name="lang_en">EN</string>
+</resources>
