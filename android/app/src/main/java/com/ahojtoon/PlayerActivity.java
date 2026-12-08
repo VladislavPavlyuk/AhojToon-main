@@ -1,6 +1,7 @@
 package com.ahojtoon;
 
 import android.app.Activity;
+import android.graphics.Color;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Bundle;
@@ -18,6 +19,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 public class PlayerActivity extends Activity {
     private VideoView video;
@@ -33,6 +35,15 @@ public class PlayerActivity extends Activity {
     private int index = 0;
     private boolean dragging = false;
     private boolean overlayVisible = true;
+    private View mathGate;
+    private TextView mathPrompt;
+    private TextView mathEntry;
+    private TextView mathHint;
+    private MathQuiz quiz;
+    private boolean mathOpen;
+    private boolean starting;
+    private final Random random = new Random();
+    private final StringBuilder typed = new StringBuilder();
     private final Runnable hideOverlay = new Runnable() {
         public void run() {
             overlay.setVisibility(View.GONE);
@@ -53,6 +64,17 @@ public class PlayerActivity extends Activity {
             handler.postDelayed(this, 500);
         }
     };
+    private final Runnable playNext = new Runnable() {
+        public void run() {
+            if (isFinishing()) {
+                return;
+            }
+            mathOpen = false;
+            mathGate.setVisibility(View.GONE);
+            index += 1;
+            playCurrent();
+        }
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -69,6 +91,39 @@ public class PlayerActivity extends Activity {
         timeView = (TextView) findViewById(R.id.time);
         playBtn = (TextView) findViewById(R.id.play);
         seekBar = (SeekBar) findViewById(R.id.seek);
+        mathGate = findViewById(R.id.math_gate);
+        mathPrompt = (TextView) findViewById(R.id.math_prompt);
+        mathEntry = (TextView) findViewById(R.id.math_entry);
+        mathHint = (TextView) findViewById(R.id.math_hint);
+        mathGate.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+            }
+        });
+        findViewById(R.id.math_close).setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                finish();
+            }
+        });
+        findViewById(R.id.math_clear).setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                clearTyped();
+            }
+        });
+        findViewById(R.id.math_ok).setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                submitMath();
+            }
+        });
+        wireDigit(R.id.math_d0, 0);
+        wireDigit(R.id.math_d1, 1);
+        wireDigit(R.id.math_d2, 2);
+        wireDigit(R.id.math_d3, 3);
+        wireDigit(R.id.math_d4, 4);
+        wireDigit(R.id.math_d5, 5);
+        wireDigit(R.id.math_d6, 6);
+        wireDigit(R.id.math_d7, 7);
+        wireDigit(R.id.math_d8, 8);
+        wireDigit(R.id.math_d9, 9);
 
         parsePayload(getIntent().getStringExtra("payload"));
         if (urls.size() == 0) {
@@ -129,6 +184,7 @@ public class PlayerActivity extends Activity {
 
         video.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
             public void onPrepared(MediaPlayer mp) {
+                starting = false;
                 mp.setLooping(false);
                 seekBar.setMax(mp.getDuration());
                 video.start();
@@ -138,9 +194,12 @@ public class PlayerActivity extends Activity {
         });
         video.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
             public void onCompletion(MediaPlayer mp) {
+                if (mathOpen || starting) {
+                    return;
+                }
                 if (index + 1 < urls.size()) {
-                    index += 1;
-                    playCurrent();
+                    playBtn.setText("▶");
+                    showMath();
                 } else {
                     playBtn.setText("▶");
                     showOverlay(false);
@@ -188,10 +247,87 @@ public class PlayerActivity extends Activity {
         }
     }
 
+    private void wireDigit(int id, final int digit) {
+        findViewById(id).setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                pushDigit(digit);
+            }
+        });
+    }
+
+    private void showMath() {
+        quiz = MathQuiz.make(random);
+        typed.setLength(0);
+        mathPrompt.setText(quiz.prompt());
+        mathEntry.setText("?");
+        mathHint.setText("");
+        mathOpen = true;
+        handler.removeCallbacks(hideOverlay);
+        handler.removeCallbacks(playNext);
+        overlay.setVisibility(View.GONE);
+        overlayVisible = false;
+        mathGate.setVisibility(View.VISIBLE);
+    }
+
+    private void pushDigit(int digit) {
+        if (!mathOpen || typed.length() >= 2) {
+            return;
+        }
+        if (typed.length() == 1 && typed.charAt(0) == '0') {
+            typed.setLength(0);
+        }
+        if (typed.length() == 0) {
+            typed.append((char) ('0' + digit));
+            paintTyped();
+            return;
+        }
+        int value = typed.charAt(0) - '0';
+        value = value * 10 + digit;
+        if (value > 20) {
+            return;
+        }
+        typed.append((char) ('0' + digit));
+        paintTyped();
+    }
+
+    private void clearTyped() {
+        if (!mathOpen) {
+            return;
+        }
+        typed.setLength(0);
+        paintTyped();
+    }
+
+    private void paintTyped() {
+        mathEntry.setText(typed.length() == 0 ? "?" : typed.toString());
+    }
+
+    private void submitMath() {
+        if (!mathOpen || quiz == null || typed.length() == 0) {
+            return;
+        }
+        int value = 0;
+        for (int i = 0; i < typed.length(); i++) {
+            value = value * 10 + (typed.charAt(i) - '0');
+        }
+        if (value != quiz.answer) {
+            typed.setLength(0);
+            paintTyped();
+            mathHint.setTextColor(Color.parseColor("#C45C26"));
+            mathHint.setText(getString(R.string.retry));
+            return;
+        }
+        mathOpen = false;
+        mathHint.setTextColor(Color.parseColor("#1B7F3A"));
+        mathHint.setText(getString(R.string.math_yes));
+        handler.postDelayed(playNext, 500);
+    }
+
     private void playCurrent() {
         if (index < 0 || index >= urls.size()) {
             return;
         }
+        starting = true;
         titleView.setText(titles.get(index));
         try {
             int port = proxy.start(urls.get(index));
@@ -199,6 +335,7 @@ public class PlayerActivity extends Activity {
             video.setVideoURI(uri);
             video.requestFocus();
         } catch (Exception e) {
+            starting = false;
             Toast.makeText(this, getString(R.string.play_failed), Toast.LENGTH_LONG).show();
         }
     }
@@ -263,6 +400,7 @@ public class PlayerActivity extends Activity {
     protected void onDestroy() {
         handler.removeCallbacks(tick);
         handler.removeCallbacks(hideOverlay);
+        handler.removeCallbacks(playNext);
         proxy.stop();
         if (video != null) {
             video.stopPlayback();
