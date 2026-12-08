@@ -447,7 +447,7 @@ public class MainActivity extends Activity {
             holder.kind.setText(item.folder ? getString(R.string.folder) : getString(R.string.cartoon));
             if (item.folder) {
                 holder.glyph.setText("▣");
-                thumbs.clear(holder.thumb, holder.glyph, holder.badge);
+                thumbs.bindFolder(item.path, holder.thumb, holder.glyph, holder.badge);
             } else {
                 holder.glyph.setText("▶");
                 thumbs.bind(item.path, holder.thumb, holder.glyph, holder.badge);

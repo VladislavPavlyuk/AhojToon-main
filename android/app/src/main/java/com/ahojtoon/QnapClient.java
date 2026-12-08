@@ -91,6 +91,55 @@ public class QnapClient {
         }
     }
 
+    /**
+     * One video anywhere under this folder, chosen by a stable hash of the path
+     * so the cover does not change on every scroll. Direct files win; otherwise
+     * a few subfolders are opened until a video shows up.
+     */
+    public String sampleVideo(String folder) throws Exception {
+        return sampleVideo(folder, 0);
+    }
+
+    private String sampleVideo(String folder, int depth) throws Exception {
+        if (folder == null || folder.length() == 0 || depth > 3) {
+            return null;
+        }
+        List<NasItem> rows = list(folder);
+        ArrayList<String> videos = new ArrayList<String>();
+        ArrayList<String> subs = new ArrayList<String>();
+        for (int i = 0; i < rows.size(); i++) {
+            NasItem row = rows.get(i);
+            if (row.folder) {
+                subs.add(row.path);
+            } else {
+                videos.add(row.path);
+            }
+        }
+        if (videos.size() > 0) {
+            return videos.get(mix(folder) % videos.size());
+        }
+        if (subs.size() == 0) {
+            return null;
+        }
+        int start = mix(folder) % subs.size();
+        int tries = Math.min(subs.size(), 4);
+        for (int n = 0; n < tries; n++) {
+            String hit = sampleVideo(subs.get((start + n) % subs.size()), depth + 1);
+            if (hit != null) {
+                return hit;
+            }
+        }
+        return null;
+    }
+
+    private static int mix(String value) {
+        int h = 0;
+        for (int i = 0; i < value.length(); i++) {
+            h = h * 31 + value.charAt(i);
+        }
+        return h & 0x7fffffff;
+    }
+
     private List<NasItem> listShares() throws Exception {
         String text = fm("func=get_tree&is_iso=0&node=share_root");
         JSONArray rows;

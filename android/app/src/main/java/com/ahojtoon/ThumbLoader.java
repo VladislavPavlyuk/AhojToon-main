@@ -93,7 +93,15 @@ final class ThumbLoader {
         }
     }
 
-    void bind(final String path, final ImageView image, final View placeholder, final View badge) {
+    void bindFolder(String path, ImageView image, View placeholder, View badge) {
+        bind(path, image, placeholder, badge, true);
+    }
+
+    void bind(String path, ImageView image, View placeholder, View badge) {
+        bind(path, image, placeholder, badge, false);
+    }
+
+    private void bind(final String path, final ImageView image, final View placeholder, final View badge, final boolean folder) {
         detach(image, path);
         Target target = new Target();
         target.image = image;
@@ -125,7 +133,7 @@ final class ThumbLoader {
             pool.execute(new Runnable() {
                 public void run() {
                     try {
-                        load(path);
+                        load(path, folder);
                     } finally {
                         synchronized (inflight) {
                             inflight.remove(path);
@@ -140,7 +148,7 @@ final class ThumbLoader {
         }
     }
 
-    private void load(String path) {
+    private void load(String path, boolean folder) {
         if (!alive) {
             return;
         }
@@ -150,9 +158,20 @@ final class ThumbLoader {
             show(cached, path);
             return;
         }
-        String folder = QnapClient.dirname(path);
-        String name = QnapClient.basename(path);
-        byte[] api = client.fetchThumb(folder, name);
+        String filePath = path;
+        if (folder) {
+            try {
+                filePath = client.sampleVideo(path);
+            } catch (Exception e) {
+                return;
+            }
+            if (filePath == null || filePath.length() == 0) {
+                return;
+            }
+        }
+        String parent = QnapClient.dirname(filePath);
+        String name = QnapClient.basename(filePath);
+        byte[] api = client.fetchThumb(parent, name);
         int verdict = isJpeg(api) ? noteApiThumb(api) : REJECT;
         Bitmap optimistic = null;
         if (verdict == USE_TRUSTED || verdict == USE_OPTIMISTIC) {
@@ -166,7 +185,7 @@ final class ThumbLoader {
             }
         }
         if (optimistic == null) {
-            byte[] stored = client.fetchStoredThumb(folder, name);
+            byte[] stored = client.fetchStoredThumb(parent, name);
             if (isJpeg(stored)) {
                 Bitmap bmp = decode(stored);
                 if (bmp != null && keep(path, bmp, true)) {
@@ -181,8 +200,8 @@ final class ThumbLoader {
                 return;
             }
         }
-        String url = client.fileUrl(folder, name);
-        Bitmap frame = url == null ? null : extract(path, url);
+        String url = client.fileUrl(parent, name);
+        Bitmap frame = url == null ? null : extract(filePath, url);
         synchronized (gate) {
             if (diverse && optimistic != null) {
                 writeDisk(path, optimistic);

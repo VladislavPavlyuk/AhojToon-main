@@ -27,9 +27,23 @@ android {
         targetCompatibility JavaVersion.VERSION_1_7
     }
 
+    // API 15 only verifies JAR (v1) signatures with SHA-1. v2 and SHA-256
+    // make PackageManager report "Application not installed".
+    signingConfigs {
+        tablet {
+            storeFile file(System.properties["user.home"] + "/.android/debug.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+            v1SigningEnabled true
+            v2SigningEnabled false
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
+            signingConfig signingConfigs.tablet
         }
     }
 }
